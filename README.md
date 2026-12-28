@@ -21,6 +21,7 @@
   * [Example in Home Assistant](#example-in-home-assistant)
     + [Sample sensor configuration for card using mqtt](#sample-sensor-configuration-for-card-using-mqtt)
   * [HA Services](#ha-services)
+  * [GPIO sensors on the ESP32](#gpio-sensors-on-the-esp32)
   * [OTA updates](#ota-updates)
   * [MQTT integration](#mqtt-integration)
   * [Setting up the alarm panel keyboard card on HA](#setting-up-the-alarm-panel-keyboard-card-on-ha)
@@ -310,6 +311,22 @@ Note:  The services for the HA API  will show up as esphome.<yourdevicename>.<se
     
   - "set_zone_fault",Parameters: "zone","fault" where zone is a zone from 9 - 48 and fault is 0 or 1 (0=ok, 1=open)
       The zone number will depend on what your expander address is set to.
+
+## GPIO sensors on the ESP32
+
+If you connect your own sensors to the same ESP32 as the panel, add `use_interrupt: false` to each `gpio` binary sensor:
+
+```yaml
+binary_sensor:
+  - platform: gpio
+    name: "Window"
+    pin: GPIO05
+    use_interrupt: false
+```
+
+The Vista component keeps reading the panel while the ESP32 writes to its flash, for example when it saves a setting. A `gpio` sensor that uses an interrupt prevents this. Everything still works, but a panel message can then be missed or garbled during a write. With `use_interrupt: false`, ESPHome checks the pin regularly instead, which is fast enough for doors, windows and motion sensors.
+
+The ESP8266 and RP2040 don't need this.
 
 ## OTA updates
 
