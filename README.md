@@ -5,6 +5,7 @@
 - [Honeywell/Ademco Vista ECP ESPHome custom component and library](#honeywell-ademco-vista-ecp-esphome-custom-component-and-library)
   * [Table of contents](#table-of-contents)
   * [About the project](#about-the-project)
+  * [Optional add-ons](#optional-add-ons)
   * [Features](#features)
 - [How to install](#how-to-install)
   * [⚠️ Warning!!! ⚠️](#⚠️-warning-⚠️)
@@ -72,6 +73,15 @@ For multi partition support, it is important that you first program new keypad a
 * If you use the zone expanders and/or LRR functions, you might need to clear CHECK messages for the LRR and expanded zones from the panel on boot or restart by entering your access code followed by 1 twice. eg 12341 12341 where 1234 is your access code.
 
 **Read more in the next wiki paragraphs for a detailed step by step guide.**
+
+## Optional add-ons
+
+These work with this project and are in my [esphome-components](https://github.com/Dilbert66/esphome-components) repository:
+
+- **[Web keypad](https://github.com/Dilbert66/esphome-components#web-keypad)**: a web page with a virtual keypad and all your sensors, served by the device itself. It works with or without Home Assistant.
+- **[Telegram bot](https://github.com/Dilbert66/esphome-components#telegram-bot)**: control the alarm and get its messages from your phone, without any other server. It doesn't run on the ESP8266.
+
+**Upgrading?** Read the [upgrade notes](https://github.com/Dilbert66/esphome-components#upgrading-from-an-earlier-version) first, because some recent changes can affect a configuration that already works.
 
 ## Features
 
