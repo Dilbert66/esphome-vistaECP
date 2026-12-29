@@ -425,6 +425,23 @@ resources:
 ```
 *** NOTE *** :  Every time you update this file, you will need to increase the id=xx number in the url by 1 in order to force the browser to reload it.
 
+### Card options
+
+The card has a visual editor in Home Assistant. These options are not needed, but can be useful:
+
+| Option | Default | Use |
+|---|---|---|
+| `sound` | `true` | Set to `false` to silence the beeps, for example on the dashboard of your phone |
+| `sound_volume` | `100` | Volume of the beeps in percent. iPhones and iPads ignore it |
+| `sound_path` | `/local` | Folder of the `*_beep*.mp3` files, if they are not directly in `/config/www` |
+| `vibration_duration` | `5` | Vibration in milliseconds when a key is pressed. `0` turns it off |
+| `scale` | `1` | Size of the card |
+| `confirm_A` to `confirm_H` | `false` | Ask for confirmation before a button sends its command |
+
+A question mark instead of a status icon means that Home Assistant has no data for that sensor, usually because the ESP is offline.
+
+### Card examples
+
 You can then configure the card as shown below. Just substitute your service name to your application and choose one of the two chunks.
 
 The first example is for using the esphome component in a multi partition environment.  The second uses MQTT.  The MQTT example can also support multiple partitions. 
@@ -460,7 +477,7 @@ button_D: BYPASS
 button_F: null
 button_G: ""
 button_E: ""
-button_H: DISARM
+button_H: ""
 status_C_off_icon: mdi:circle-off-outline
 status_C_on_icon: mdi:check-circle
 status_C_color: green
@@ -481,7 +498,7 @@ style:
   "--buttontextcolordark": var(--primary-color)
   "--buttonhovercolordark": var(--outline-hover-color)
   "--buttonactivecolordark": var(--secondary-text-color)
-  "--sensorlabelcolordark": var(--accent-color));
+  "--sensorlabelcolordark": var(--accent-color)
   "--buttonfocuscolordark": var(--outline-color)
   "--sensoroffcolordark": var(--disabled-text-color)
   "--bordercolordark": var(--disabled-color)
@@ -489,30 +506,29 @@ style:
   "--sensoroffcolorlight": var(--disabled-text-color)
   "--lcdbgcolorlight": var(--input-fill-color)
   "--lcdtextcolorlight": var(--primary-text-color)
-  "--sensorlabelcolorlight": var(--accent-color));
+  "--sensorlabelcolorlight": var(--accent-color)
   "--buttonbgcolorlight": var(--input-fill-color)
   "--buttontextcolorlight": var(--primary-color)
   "--buttonhovercolorlight": var(--outline-hover-color)
   "--buttonactivecolorlight": var(--secondary-text-color)
   "--buttonfocuscolorlight": var(--outline-color)
   "--bordercolorlight": var(--disabled-color)
+# S, W, Y and B are commands. The firmware adds the access code where it is needed, so keep the code out
+# of the dashboard. To disarm, type the code and then 1 (OFF).
 cmd_A:
-  keys: "12343"
+  keys: "S"
   partition: 1
 cmd_B:
-  keys: "12342"
+  keys: "W"
   partition: 1
 cmd_C:
-  keys: 1234600
+  keys: "Y"
   partition: 1
 cmd_D:
-  keys: 12346#
+  keys: "B"
   partition: 1
 cmd_E:
   keys: A
-  partition: 1
-cmd_H:
-  keys: 12341
   partition: 1
 cmd_F:
   keys: <
@@ -613,56 +629,58 @@ sensor_E: sensor.vistabypass
 sensor_D: sensor.vistatrouble
 button_A: STAY
 button_B: AWAY
-button_C: DISARM
+button_C: NIGHT
 button_D: BYPASS
+# The topic is the name of your ESPHome device followed by /alarm/set.
+# Keep the partition number out of quotes, or the default partition is used.
 cmd_A:
-  topic: Vista/alarm/Set
-  payload: '{"keys":"12343","partition":"1"}
+  topic: vistaalarm/alarm/set
+  payload: '{"state":"S","partition":1}'
 cmd_B:
-  topic: Vista/alarm/Set
-  payload: '{"keys":"12342","partition":"1"}
+  topic: vistaalarm/alarm/set
+  payload: '{"state":"A","partition":1}'
 cmd_C:
-  topic: Vista/alarm/Set
-  payload: '{"keys":"12341","partition":"1"}
+  topic: vistaalarm/alarm/set
+  payload: '{"state":"N","partition":1}'
 cmd_D:
-  topic: Vista/alarm/Set
-  payload: '{"keys":"12346#","partition":"1"}
+  topic: vistaalarm/alarm/set
+  payload: '{"state":"B","partition":1}'
 key_0:
-  topic: Vista/alarm/Set
-  payload: '{"keys":"0","partition":"1"}
+  topic: vistaalarm/alarm/set
+  payload: '{"keys":"0","partition":1}'
 key_1:
-  topic:Vista/alarm/Set
-  payload: '{"keys":"1","partition":"1"}
+  topic: vistaalarm/alarm/set
+  payload: '{"keys":"1","partition":1}'
 key_2:
-  topic: Vista/alarm/Set
-  payload: '{"keys":"2","partition":"1"}
+  topic: vistaalarm/alarm/set
+  payload: '{"keys":"2","partition":1}'
 key_3:
-  topic: Vista/alarm/Set
-  payload: '{"keys":"3","partition":"1"}
+  topic: vistaalarm/alarm/set
+  payload: '{"keys":"3","partition":1}'
 key_4:
-  topic: Vista/alarm/Set
-  payload: '{"keys":"4","partition":"1"}
+  topic: vistaalarm/alarm/set
+  payload: '{"keys":"4","partition":1}'
 key_5:
-  topic: Vista/alarm/Set
-  payload: '{"keys":"5","partition":"1"}
+  topic: vistaalarm/alarm/set
+  payload: '{"keys":"5","partition":1}'
 key_6:
-  topic: Vista/alarm/Set
-  payload: '{"keys":"6","partition":"1"}
+  topic: vistaalarm/alarm/set
+  payload: '{"keys":"6","partition":1}'
 key_7:
-  topic: Vista/alarm/Set
-  payload: '{"keys":"7","partition":"1"}
+  topic: vistaalarm/alarm/set
+  payload: '{"keys":"7","partition":1}'
 key_8:
-  topic: Vista/alarm/Set
-  payload: '{"keys":"8","partition":"1"}
+  topic: vistaalarm/alarm/set
+  payload: '{"keys":"8","partition":1}'
 key_9:
-  topic: Vista/alarm/Set
-  payload: '{"keys":""9,"partition":"1"}
+  topic: vistaalarm/alarm/set
+  payload: '{"keys":"9","partition":1}'
 key_star:
-  topic: Vista/alarm/Set
-  payload: '{"keys":"*","partition":"1"}
+  topic: vistaalarm/alarm/set
+  payload: '{"keys":"*","partition":1}'
 key_pound:
-  topic: Vista/alarm/Set
-  payload: '{"keys":"#","partition":"1"}
+  topic: vistaalarm/alarm/set
+  payload: '{"keys":"#","partition":1}'
 text_1: 'OFF'
 text_2: AWAY
 text_3: STAY

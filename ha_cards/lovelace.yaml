@@ -25,7 +25,7 @@ button_D: BYPASS
 button_F: null
 button_G: ""
 button_E: ""
-button_H: DISARM
+button_H: ""
 status_A_color: red
 status_A_on_icon: mdi:shield-lock
 status_A_off_icon: mdi:shield-off-outline
@@ -45,7 +45,7 @@ style:
   "--buttontextcolordark": var(--primary-color)
   "--buttonhovercolordark": var(--outline-hover-color)
   "--buttonactivecolordark": var(--secondary-text-color)
-  "--sensorlabelcolordark": var(--accent-color));
+  "--sensorlabelcolordark": var(--accent-color)
   "--buttonfocuscolordark": var(--outline-color)
   "--sensoroffcolordark": var(--disabled-text-color)
   "--bordercolordark": var(--disabled-color)
@@ -53,30 +53,29 @@ style:
   "--sensoroffcolorlight": var(--disabled-text-color)
   "--lcdbgcolorlight": var(--input-fill-color)
   "--lcdtextcolorlight": var(--primary-text-color)
-  "--sensorlabelcolorlight": var(--accent-color));
+  "--sensorlabelcolorlight": var(--accent-color)
   "--buttonbgcolorlight": var(--input-fill-color)
   "--buttontextcolorlight": var(--primary-color)
   "--buttonhovercolorlight": var(--outline-hover-color)
   "--buttonactivecolorlight": var(--secondary-text-color)
   "--buttonfocuscolorlight": var(--outline-color)
   "--bordercolorlight": var(--disabled-color)
+# S, W, Y and B are commands. The firmware adds the access code where it is needed, so keep the code out
+# of the dashboard. To disarm, type the code and then 1 (OFF).
 cmd_A:
-  keys: "12343"
+  keys: "S"
   partition: 1
 cmd_B:
-  keys: "12342"
+  keys: "W"
   partition: 1
 cmd_C:
-  keys: 1234600
+  keys: "Y"
   partition: 1
 cmd_D:
-  keys: 12346#
+  keys: "B"
   partition: 1
 cmd_E:
   keys: A
-  partition: 1
-cmd_H:
-  keys: 12341
   partition: 1
 cmd_F:
   keys: <
@@ -170,56 +169,58 @@ sensor_E: sensor.vistabypass
 sensor_D: sensor.vistatrouble
 button_A: STAY
 button_B: AWAY
-button_C: DISARM
+button_C: NIGHT
 button_D: BYPASS
+# The topic is Vista/Set for the Arduino example and <name of the device>/alarm/set for ESPHome.
+# Keep the partition number out of quotes, or the default partition is used.
 cmd_A:
   topic: Vista/Set
-  payload: '{"keys":"12343","partition":"1"}
+  payload: '{"state":"S","partition":1}'
 cmd_B:
   topic: Vista/Set
-  payload: '{"keys":"12342","partition":"1"}
+  payload: '{"state":"A","partition":1}'
 cmd_C:
   topic: Vista/Set
-  payload: '{"keys":"12341","partition":"1"}
+  payload: '{"state":"N","partition":1}'
 cmd_D:
   topic: Vista/Set
-  payload: '{"keys":"12346#","partition":"1"}
+  payload: '{"state":"B","partition":1}'
 key_0:
   topic: Vista/Set
-  payload: '{"keys":"0","partition":"1"}
+  payload: '{"keys":"0","partition":1}'
 key_1:
   topic: Vista/Set
-  payload: '{"keys":"1","partition":"1"}
+  payload: '{"keys":"1","partition":1}'
 key_2:
   topic: Vista/Set
-  payload: '{"keys":"2","partition":"1"}
+  payload: '{"keys":"2","partition":1}'
 key_3:
   topic: Vista/Set
-  payload: '{"keys":"3","partition":"1"}
+  payload: '{"keys":"3","partition":1}'
 key_4:
   topic: Vista/Set
-  payload: '{"keys":"4","partition":"1"}
+  payload: '{"keys":"4","partition":1}'
 key_5:
   topic: Vista/Set
-  payload: '{"keys":"5","partition":"1"}
+  payload: '{"keys":"5","partition":1}'
 key_6:
   topic: Vista/Set
-  payload: '{"keys":"6","partition":"1"}
+  payload: '{"keys":"6","partition":1}'
 key_7:
   topic: Vista/Set
-  payload: '{"keys":"7","partition":"1"}
+  payload: '{"keys":"7","partition":1}'
 key_8:
   topic: Vista/Set
-  payload: '{"keys":"8","partition":"1"}
+  payload: '{"keys":"8","partition":1}'
 key_9:
   topic: Vista/Set
-  payload: '{"keys":""9,"partition":"1"}
+  payload: '{"keys":"9","partition":1}'
 key_star:
   topic: Vista/Set
-  payload: '{"keys":"*","partition":"1"}
+  payload: '{"keys":"*","partition":1}'
 key_pound:
   topic: Vista/Set
-  payload: '{"keys":"#","partition":"1"}
+  payload: '{"keys":"#","partition":1}'
 text_1: 'OFF'
 text_2: AWAY
 text_3: STAY
