@@ -437,6 +437,7 @@ The card has a visual editor in Home Assistant. These options are not needed, bu
 | `vibration_duration` | `5` | Vibration in milliseconds when a key is pressed. `0` turns it off |
 | `scale` | `1` | Size of the card |
 | `confirm_A` to `confirm_H` | `false` | Ask for confirmation before a button sends its command |
+| `hold_A` to `hold_H` | `false` | A button must be held for 2 seconds to send its command, for example for a panic button. It then doesn't ask for confirmation |
 
 A question mark instead of a status icon means that Home Assistant has no data for that sensor, usually because the ESP is offline.
 
@@ -591,6 +592,10 @@ button_disabled_E: true
 button_disabled_F: true
 button_disabled_G: true
 button_disabled_H: true
+#protect a button against accidental presses: hold it for 2 seconds, or confirm a pop-up. For A to H, both off by default.
+#If a button has both, only the hold is used
+#hold_H: true
+#confirm_H: true
 beep: sensor.vistaalarmtest_beeps
 view_pad: true
 view_display: true
