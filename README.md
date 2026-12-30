@@ -799,8 +799,8 @@ As of today:
 |  **Model** |  **Source Code**  |
 |:----------:|:-----------------:|
 | Vista 20P  | vistaEcpInterface |
-| Vista 20SE | vista20SE         |
-| Vista 25IT | vista20SE         |
+| Vista 20SE | now has its own project: [esphome-vista20SE](https://github.com/Dilbert66/esphome-vista20SE) |
+| Vista 25IT | now has its own project: [esphome-vista20SE](https://github.com/Dilbert66/esphome-vista20SE) |
 | Vista120 | vistaEcpInterface - // TO BE CHECKED |
 | Vista128bpt/250bpt | vistaEcpInterface - // TO BE CHECKED |
 | | |
