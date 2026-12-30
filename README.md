@@ -436,8 +436,10 @@ The card has a visual editor in Home Assistant. These options are not needed, bu
 | `sound_path` | | Only needed to use your own sounds: the folder with your `1_beep.mp3`, `2_beeps.mp3` and `3_beeps.mp3`, for example `/local`. Without it, the browser makes the beeps |
 | `vibration_duration` | `5` | Vibration in milliseconds when a key is pressed. `0` turns it off |
 | `scale` | `1` | Size of the card |
+| `button_left` | `false` | Set to `true` to put the function buttons A to D on the left of the number keys instead of the right |
 | `confirm_A` to `confirm_H` | `false` | Ask for confirmation before a button sends its command |
-| `hold_A` to `hold_H` | `false` | A button must be held for 2 seconds to send its command, for example for a panic button. It then doesn't ask for confirmation |
+| `hold_A` to `hold_D` | `true` | The button must be held for 2 seconds to send its command. Set it to `false` for a normal button. It is also off if only `confirm_` is set for the button |
+| `hold_E` to `hold_H` | `false` | The same for the bottom row, for example for a panic button |
 
 A question mark instead of a status icon means that Home Assistant has no data for that sensor, usually because the ESP is offline.
 
@@ -592,9 +594,13 @@ button_disabled_E: true
 button_disabled_F: true
 button_disabled_G: true
 button_disabled_H: true
-#protect a button against accidental presses: hold it for 2 seconds, or confirm a pop-up. For A to H, both off by default.
-#If a button has both, only the hold is used
+#buttons A to D must be held for 2 seconds, unless you set this to false. For E to H it is off by default
+hold_A: true
+hold_B: true
+hold_C: true
+hold_D: true
 #hold_H: true
+#ask for confirmation with a pop-up instead (confirm_A to confirm_H). If a button has both, only the hold is used
 #confirm_H: true
 beep: sensor.vistaalarmtest_beeps
 view_pad: true
