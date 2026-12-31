@@ -44,6 +44,14 @@ J2 is optional. It gives access to 3V3, RX, TX, MON and GND for use with another
 
 The pins for other ESP boards are in the schematic.
 
+## Schematic
+
+[![Schematic](schematic.png)](schematic.pdf)
+
+**Note:** Q3 reads the yellow line (RX) and Q4 reads the green line (MON). Q1 and Q2 send on the green line (TX), by switching it to 12V. The transistors invert the signals, so this board needs the `invert_` settings above and doesn't work with the default ones.
+
+The power supply at the bottom makes 5V for the ESP32 from the red wire. JP1 connects it to the ESP32, see [Power](#power). J2 is crossed out because it is optional and not fitted.
+
 ## Parts
 
 | Ref | Part |
@@ -75,7 +83,7 @@ Notes:
 ## Files
 
 - `ecp_interface_bjt.kicad_pro`, `.kicad_sch`, `.kicad_pcb`: KiCad 10 project
-- `schematic.pdf`: schematic
+- `schematic.pdf`, `schematic.png`: schematic
 - `gerbers.zip`: gerber and drill files to send to a PCB manufacturer
 
 ## Changes in V2.2
