@@ -219,6 +219,17 @@ Get the other components:
 - power supply or USB for the ESP device (highly recommended) or a 12V to 5V/3.3V regulator (to take the power from the panel)
 - juction box (optional, to protect the ESP device if installed outside the panel)
 
+**Ready-made boards**
+
+You can send the gerber files of these boards to a PCB manufacturer:
+
+| Board | For |
+|---|---|
+| [ECP interface V2.2](PCB_Files/ecp_interface_bjt/README.md), transistor version | ESP32-C3 Super Mini |
+| [ECP interface Olimex V1.1](PCB_Files/esp_interface_olimex_poe_iso), transistor version | Olimex ESP32-PoE-ISO |
+
+**V2.2 has not been built or tested yet.** We recommend that you wait with ordering it until it has been tested. If you build one anyway, **remove the JP1 shunt before you plug in a USB cable**, and read the [README of the board](PCB_Files/ecp_interface_bjt/README.md) first. It has the connections, the settings and the parts list.
+
 Thanks to <a href="https://community.home-assistant.io/u/howardchen3">`@howardchen3`</a> there is a PCB layout of the ground-isolated version available at <a href="https://oshwlab.com/boobeechen/vistaesphome_copy">oshwlab</a> that could be used to send to a manufacturer. Read more on the site.
 
 
