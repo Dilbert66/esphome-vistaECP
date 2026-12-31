@@ -24,7 +24,7 @@
   * [HA Services](#ha-services)
   * [GPIO sensors on the ESP32](#gpio-sensors-on-the-esp32)
   * [OTA updates](#ota-updates)
-  * [MQTT integration](#mqtt-integration)
+  * [MQTT Support](#mqtt-support)
   * [Setting up the alarm panel keyboard card on HA](#setting-up-the-alarm-panel-keyboard-card-on-ha)
 - [FAQ](#faq)
   * [Supported Models](#supported-models)
@@ -160,15 +160,13 @@ Currently the project is structured as follows:
 - `master` branch: stable code - **recommended**
 - `dev` branch: more updated code with new features, but WIP - **stability and functioning are not guaranteed**
 
-For both branches you have the possibility to install them using Home Assistant or MQTT.<br>
+For both branches you can connect to Home Assistant directly, or use MQTT.<br>
 
-If you have an Home Assistant instance running and you want to be able to fully control and monitor the panel through HA you will have to use the ESPHome yaml files for Home Assistant inside `src` folder. <br>
+If you have an Home Assistant instance running and you want to be able to fully control and monitor the panel through HA you will have to use the ESPHome yaml files, such as `VistaAlarm.yaml`. <br>
 
-If instead you don't want to use Home Assistant, you can still use the component source code above, but you will have to use the sketch files inside the `MQTT-Example` folder and setup your home control software to process the MQTT topics.<br> // TO BE CHECKED
+If instead you don't want to use Home Assistant, you can use the same yaml files with MQTT, and setup your home control software to process the MQTT topics. See [MQTT Support](#mqtt-support).<br>
 
 Select the branch and configuration/source code files you need.<br>
-
-If you opted for the **MQTT example** code setup, then it's recommended to get an ESP32 as it's more powerful and the resulting software will consume more memory, otherwise up to you. // TO BE CHECKED
 
 Get the right ESP device. If you're unsure on what ESP model you need to get, then you can document at <a href="https://esphome.io/">ESPHome website</a>. *In theory*, any ESP device should work with ESPHome. Just make sure you have the GPIO numbers pin mapping, sometimes the pins don't match the ones reported in the pcb's silkscreen.<br>
 *Example for the Wemos D1 R2 -> <a href="https://cyaninfinite.com/getting-started-with-the-wemos-d1-esp8266-wifi-board/">link</a>*
@@ -417,7 +415,7 @@ Command payload to set an alarm state: {"state":"&lt;alarmstate&gt;","partition"
 
 Sensor data will follow the HA MQTT discovery format. See here for details: https://www.home-assistant.io/docs/mqtt/discovery/
 
-If you prefer to use Arduino instead of ESPHome, I've also provided an Arduino example sketch in the mqtt_example folder.  Follow the instructions at the top of the file.
+The old Arduino MQTT example is retired: it was out of date, and ESPHome does the same with the settings above. You can still find the [last version](https://github.com/Dilbert66/esphome-vistaECP/tree/f6153c2e85b8bc61bb71d266b754a61bc0055180/MQTT-Example) in the history, but it is no longer supported.
 
 ##  Setting up the alarm panel keyboard card on HA
 
