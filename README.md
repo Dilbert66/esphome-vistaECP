@@ -2,7 +2,7 @@
 
 ## Table of contents
 
-- [Honeywell/Ademco Vista ECP ESPHome custom component and library](#honeywell-ademco-vista-ecp-esphome-custom-component-and-library)
+- [Honeywell/Ademco Vista ECP ESPHome custom component and library](#honeywellademco-vista-ecp-esphome-custom-component-and-library)
   * [Table of contents](#table-of-contents)
   * [About the project](#about-the-project)
   * [Optional add-ons](#optional-add-ons)
@@ -30,7 +30,7 @@
   * [Supported Models](#supported-models)
 - [Report issue](#report-issue)
 - [References](#references)
-- [Author & Contributors](#author---contributors)
+- [Author & Contributors](#author--contributors)
 
 ## About the project
 
