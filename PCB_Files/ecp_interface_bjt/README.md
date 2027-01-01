@@ -1,8 +1,8 @@
-# ECP interface, BJT version (V2.2)
+# ECP interface, BJT version (V2.3)
 
 Interface board between a Honeywell/Ademco Vista ECP bus and an ESP32-C3 Super Mini.
 
-**V2.2 has not been built or tested yet.** Only the design files have been checked. We recommend that you wait with ordering this board until it has been tested. If you build one anyway, check it carefully before you connect it to your panel.
+**V2.3 has not been built or tested yet.** Only the design files have been checked. We recommend that you wait with ordering this board until it has been tested. If you build one anyway, check it carefully before you connect it to your panel.
 
 ![Board](pcb.png)
 
@@ -61,15 +61,14 @@ The power supply at the bottom makes 5V for the ESP32 from the red wire. JP1 con
 | U1 | ESP32-C3 Super Mini |
 | Q1, Q3, Q4 | 2N3904 |
 | Q2 | 2N3906 |
-| R1, R2, R5, R8 | 10k |
-| R3 | 220k |
-| R4 | 47k |
-| R6, R7 | 100k |
+| R1, R2, R5, R8, R9 | 10k |
+| R3, R6 | 220k |
+| R4, R7 | 47k |
 | J1 | 4 position 5.08mm screw terminal |
 | J2 | 5 pin 2.54mm header (optional) |
 | F1 | Bel 0ZRE0025FF, 250mA hold resettable fuse |
 | D1 | 1N5817 |
-| D2 | P6KE18A (unidirectional, not P6KE18CA). Surge protection, can be left out |
+| D2 | P6KE18A (unidirectional, not P6KE18CA). Recommended. Protects against surges, and protects the supply if red and black are swapped, by tripping F1 |
 | C1 | 10uF 35V electrolytic, 5mm diameter, 2mm lead spacing |
 | C2 | 22uF 16V electrolytic, 5mm diameter, 2mm lead spacing |
 | U2 | Recom R-78E5.0-0.5 |
@@ -83,12 +82,19 @@ Notes:
 - R5 and R8 can be omitted if you set input_mode_rx and input_mode_mon to INPUT_PULLUP.
 - Q1 to Q4 can be other common small signal transistors of the same type. The TO-92 pin order is E-B-C, check the datasheet.
 - Resistor values can vary by about 10%. All 10k resistors can go down to 4.7k.
+- R9 keeps TX low while the ESP32 starts or is being flashed. Without it, the board holds the green line at 12V during that time.
 
 ## Files
 
 - `ecp_interface_bjt.kicad_pro`, `.kicad_sch`, `.kicad_pcb`: KiCad 10 project
 - `schematic.pdf`, `schematic.png`: schematic
 - `gerbers.zip`: gerber and drill files to send to a PCB manufacturer
+
+## Changes in V2.3
+
+- Added R9 (10k from TX to GND), so the board leaves the green line free while the ESP32 starts or is being flashed. **If you have a V2.2 board, solder a 10k resistor between the TX and GND holes of J2**
+- Changed R6 to 220k and R7 to 47k, so the green input rejects more noise
+- Added a ground plane on both sides, except around the WiFi antenna
 
 ## Changes in V2.2
 
