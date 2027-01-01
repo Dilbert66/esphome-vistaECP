@@ -8,15 +8,11 @@
   * [Optional add-ons](#optional-add-ons)
   * [Features](#features)
 - [How to install](#how-to-install)
-  * [⚠️ Warning!!! ⚠️](#⚠️-warning-⚠️)
+  * [⚠️ Warning!!! ⚠️](#%EF%B8%8F-warning-%EF%B8%8F)
   * [Prerequisites](#prerequisites)
     + [Identify Vista panel model](#identify-vista-panel-model)
   * [Project Structure and Wiring](#project-structure-and-wiring)
   * [Install ESPHome on the ESP device](#install-esphome-on-the-esp-device)
-  * [Flash project into ESP device](#flash-project-into-esp-device)
-    + [Language Adaptation](#language-adaptation)
-      + [Option 1 (NEW)](#option-1--new-)
-      + [Option 2 (OLD)](#option-2--old-)
   * [Connecting everything](#connecting-everything)
 - [Miscellaneous](#miscellaneous)
   * [Example in Home Assistant](#example-in-home-assistant)
@@ -258,7 +254,7 @@ E.g. for the ESP8266 Wemos D1 R2
 
 ## Connecting everything 
 
-⚠️ **Before continuing read [Warning notice](#⚠️-warning-⚠️)** ⚠️
+⚠️ **Before continuing read [Warning notice](#%EF%B8%8F-warning-%EF%B8%8F)** ⚠️
 
 Let's connect the ESP device to the breadboard or PCB and finally let's connect the breadboard/PCB to the panel. Depending on the configuration you selected, you need to connect the breadboard/PCB to the same keypad terminals of your existing physical keyboard **OR**, if you prefer, on the keypad terminals of another partition of your panel (in case of multi-partition panel).
 
