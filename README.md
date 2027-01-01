@@ -5,6 +5,7 @@
 - [Honeywell/Ademco Vista ECP ESPHome custom component and library](#honeywellademco-vista-ecp-esphome-custom-component-and-library)
   * [Table of contents](#table-of-contents)
   * [About the project](#about-the-project)
+  * [New board design](#new-board-design)
   * [Optional add-ons](#optional-add-ons)
   * [Features](#features)
 - [How to install](#how-to-install)
@@ -69,6 +70,14 @@ For multi partition support, it is important that you first program new keypad a
 * If you use the zone expanders and/or LRR functions, you might need to clear CHECK messages for the LRR and expanded zones from the panel on boot or restart by entering your access code followed by 1 twice. eg 12341 12341 where 1234 is your access code.
 
 **Read more in the next wiki paragraphs for a detailed step by step guide.**
+
+## New board design
+
+There is a new board for this project: the **[ECP interface V2.3](PCB_Files/ecp_interface_bjt/README.md)**. It connects an ESP32-C3 Super Mini to the ECP bus, and can power it from the 12V of the panel, so you don't need a separate power supply. All parts are through-hole.
+
+The [README of the board](PCB_Files/ecp_interface_bjt/README.md) has the schematic, the parts list and the gerber files. The other boards are listed in [Project Structure and Wiring](#project-structure-and-wiring).
+
+**It has not been built or tested yet**, so we recommend that you wait with ordering it.
 
 ## Optional add-ons
 
