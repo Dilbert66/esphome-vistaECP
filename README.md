@@ -7,15 +7,11 @@
   * [About the project](#about-the-project)
   * [Features](#features)
 - [How to install](#how-to-install)
-  * [⚠️ Warning!!! ⚠️](#⚠️-warning-⚠️)
+  * [⚠️ Warning!!! ⚠️](#%EF%B8%8F-warning-%EF%B8%8F)
   * [Prerequisites](#prerequisites)
     + [Identify Vista panel model](#identify-vista-panel-model)
   * [Project Structure and Wiring](#project-structure-and-wiring)
   * [Install ESPHome on the ESP device](#install-esphome-on-the-esp-device)
-  * [Flash project into ESP device](#flash-project-into-esp-device)
-    + [Language Adaptation](#language-adaptation)
-      + [Option 1 (NEW)](#option-1--new-)
-      + [Option 2 (OLD)](#option-2--old-)
   * [Connecting everything](#connecting-everything)
 - [Miscellaneous](#miscellaneous)
   * [Example in Home Assistant](#example-in-home-assistant)
@@ -23,7 +19,7 @@
   * [HA Services](#ha-services)
   * [GPIO sensors on the ESP32](#gpio-sensors-on-the-esp32)
   * [OTA updates](#ota-updates)
-  * [MQTT integration](#mqtt-integration)
+  * [MQTT Support](#mqtt-support)
   * [Setting up the alarm panel keyboard card on HA](#setting-up-the-alarm-panel-keyboard-card-on-ha)
 - [FAQ](#faq)
   * [Supported Models](#supported-models)
@@ -232,7 +228,7 @@ Before proceeding with any of the two options, make sure to identify the right b
 
 ## Connecting everything 
 
-⚠️ **Before continuing read [Warning notice](#⚠️-warning-⚠️)** ⚠️
+⚠️ **Before continuing read [Warning notice](#%EF%B8%8F-warning-%EF%B8%8F)** ⚠️
 
 Let's connect the ESP device to the breadboard or PCB and finally let's connect the breadboard/PCB to the panel. Depending on the configuration you selected, you need to connect the breadboard/PCB to the same keypad terminals of your existing physical keyboard **OR**, if you prefer, on the keypad terminals of another partition of your panel (in case of multi-partition panel).
 
@@ -733,8 +729,6 @@ In general, the RF message will contain the serial number and a status byte (wit
 8. How do I open an issue?
 
 See [How to](#report-issue) section.
-
-```
 
 ## Supported Models
 
