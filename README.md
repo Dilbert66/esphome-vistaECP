@@ -5,6 +5,7 @@
 - [Honeywell/Ademco Vista ECP ESPHome custom component and library](#honeywellademco-vista-ecp-esphome-custom-component-and-library)
   * [Table of contents](#table-of-contents)
   * [About the project](#about-the-project)
+  * [Optional add-ons](#optional-add-ons)
   * [Features](#features)
 - [How to install](#how-to-install)
   * [⚠️ Warning!!! ⚠️](#%EF%B8%8F-warning-%EF%B8%8F)
@@ -29,18 +30,17 @@
 
 ## About the project
 
-This project allows you to monitor and control your old vista alarm panel over the internet through a cheap ESP device and an home automation platform such as Home Assistant or any other automation platform supporting the MQTT protocol.
+This project allows you to monitor and control you old vista alarm panel over the internet through a cheap ESP device and an home automation platform Home Assistant or any other automation platform supporting MQTT protocol.<br>
 
 If you like this project and wish to supplement my coffee intake, please click the button below to donate! Thank you!
 
 [!["Buy Me A Coffee"](https://www.buymeacoffee.com/assets/img/custom_images/orange_img.png)](https://www.buymeacoffee.com/Dilbert66)
 
-
 Got a DSC PowerSeries panel? Have a look at the <a href="https://github.com/Dilbert66/esphome-dsckeybus">following project</a>.<br>
 
-This is an implementation of an ESPHOME custom component and ESP Library to interface directly to Safewatch/Honeywell/Ademco Vista alarm systems using the ECP interface and very inexpensive ESP32 modules .  The ECP library code is based on the arduino source code from Mark Kimsal's repository located at  https://github.com/TANC-security/keypad-firmware.  It has been  completely rewritten as a class and adapted to work on the ESP platform using interrupt driven communications and pulse timing. A custom modified version of Peter Lerup's ESPsoftwareserial library (https://github.com/plerup/espsoftwareserial) was also used for the serial communications to work more efficiently within the tight timing of the ESP interrupt window. 
+This is an implementation of an ESPHOME custom component and ESP Library to interface directly to a Safewatch/Honeywell/Ademco Vista 15/20 alarm system using the ECP interface and very inexpensive ESP8266/ESP32 modules .  The ECP library code is based on the arduino source code from Mark Kimsal's repository located at  https://github.com/TANC-security/keypad-firmware.  It has been  completely rewritten as a class and adapted to work on the ESP8266/ESP32 platform using interrupt driven communications and pulse timing. A custom modified version of Peter Lerup's ESPsoftwareserial library (https://github.com/plerup/espsoftwareserial) was also used for the serial communications to work more efficiently within the tight timing of the ESP8266 interrupt window. 
 
-The panel sends various cmd packets such as the F7 (LCD display and status updates), FA (zone extenders, relay modules), FB (RF devices) and F2 (AUI touch screen diplays), F9 (Long range radio) and F6 (send keystrokes and cms).  These data cmds are used to capture all statuses from the panel as well as send keystrokes and cmds to the panel.
+From documented info, it seems that some panels send an F2 command with extra system details but the panel I have here (Vista 20P version 3.xx ADT version) does not.  Only the F7 is available for zone and system status in my case but this is good enough for this purpose. 
 
 As far as writing on the bus and the request to send pulsing sequence, most documentation only discusses keypad traffic and this only uses the the 3rd pulse.  In actuality the pulses are used as noted below depending on the device type requesting to send:
 ```
@@ -69,6 +69,15 @@ For multi partition support, it is important that you first program new keypad a
 * If you use the zone expanders and/or LRR functions, you might need to clear CHECK messages for the LRR and expanded zones from the panel on boot or restart by entering your access code followed by 1 twice. eg 12341 12341 where 1234 is your access code.
 
 **Read more in the next wiki paragraphs for a detailed step by step guide.**
+
+## Optional add-ons
+
+These work with this project and are in my [esphome-components](https://github.com/Dilbert66/esphome-components) repository:
+
+- **[Web keypad](https://github.com/Dilbert66/esphome-components#web-keypad)**: a web page with a virtual keypad and all your sensors, served by the device itself. It works with or without Home Assistant.
+- **[Telegram bot](https://github.com/Dilbert66/esphome-components#telegram-bot)**: control the alarm and get its messages from your phone, without any other server. It doesn't run on the ESP8266.
+
+**Upgrading?** Read the [upgrade notes](https://github.com/Dilbert66/esphome-components#upgrading-from-an-earlier-version) first, because some recent changes can affect a configuration that already works.
 
 ## Features
 
@@ -139,38 +148,39 @@ Got a DSC PowerSeries panel? Have a look at the <a href="https://github.com/Dilb
 
 ##  Project Structure and Wiring
 
-After you identified the vista panel's model then you can start preparing for the hardware part and the first HW part you need to get is an ESP device. In this case, it's highly
-recommended that an ESP32 be used due to it's dual processor and increased available ram.<br>
+After you identified the vista panel's model then you can start preparing for the hardware part and the first HW part you need to get is an ESP device. <br>
 
-Let's analyze the project structure.<br>
+If you're starting from scratch, probably it's better to start with an ESP32 as it's more powerful and versatile, otherwise make your evaluation based on the code you select to install on the ESP device, but due to further analyses the ESP32 is the most suitable device for this project. Let's analyze the project structure.<br>
 
 Currently the project is structured as follows:
 - `master` branch: stable code - **recommended**
 - `dev` branch: more updated code with new features, but WIP - **stability and functioning are not guaranteed**
 
-For both branches you have the possibility to install them using Home Assistant or MQTT.<br>
+For both branches you can connect to Home Assistant directly, or use MQTT.<br>
 
-If you have an Home Assistant instance running and you want to be able to fully control and monitor the panel through HA you will have to use the ESPHome yaml files for Home Assistant inside `src` folder. <br>
+If you have an Home Assistant instance running and you want to be able to fully control and monitor the panel through HA you will have to use the ESPHome yaml files, such as `VistaAlarm.yaml`. <br>
 
-If instead you don't want to use Home Assistant, you can still use the component source code above, but you will have to use the sketch files inside the `MQTT-Example` folder and setup your home control software to process the MQTT topics.<br> // TO BE CHECKED
+If instead you don't want to use Home Assistant, you can use the same yaml files with MQTT, and setup your home control software to process the MQTT topics. See [MQTT Support](#mqtt-support).<br>
 
 Select the branch and configuration/source code files you need.<br>
 
-If you're unsure on what ESP model you need to get, then you can document at <a href="https://esphome.io/">ESPHome website</a>. *In theory*, any ESP device should work with ESPHome. Just make sure you have the GPIO numbers pin mapping, sometimes the pins don't match the ones reported in the pcb's silkscreen.<br>
+Get the right ESP device. If you're unsure on what ESP model you need to get, then you can document at <a href="https://esphome.io/">ESPHome website</a>. *In theory*, any ESP device should work with ESPHome. Just make sure you have the GPIO numbers pin mapping, sometimes the pins don't match the ones reported in the pcb's silkscreen.<br>
 *Example for the Wemos D1 R2 -> <a href="https://cyaninfinite.com/getting-started-with-the-wemos-d1-esp8266-wifi-board/">link</a>*
 
 Now that you identified the panel, selected a source code and got an ESP device, it's time to choose a wiring configuration to the panel.
 
-I've provided various working versions to fit within builders available parts or requirements.  None of these circuits need a pcb and can easily be built using point to point soldering on a proto board.
+The available ones in the repo are:
+1. Non-isolated simple version (**preferred**)
 
-1. Non-isolated simple version.  Small parts count but resistor values are important.  Signal levels are dependent on components used. Output pulse will not be optimal due to optocoupler use.
+![ecpinterface](readme_material/master_non_is_simple.png)
 
-![image](https://github.com/Dilbert66/esphome-vistaECP/assets/7193213/2b1969ff-21c9-49fc-83f6-d2ea63a2e402)
+Notes: This is the recommended version. It provides the best signal output with very minimal impact on the ECP bus and using minimal components.
 
 
-2. Alternative version using transistors for both signal input and output.  Benefits are that signal quality will be optimal for both input and output. Resistor values are not critical. 
-  Please note though that you have to configure your esphome yaml config accordingly to account for the signal inversion of this design. The other designs use the default settings.
-YAML config:
+
+2. Alternative version using transistors for best signal quality and isolation
+
+Alternative version using transistors for both signal input and output. Benefits are that signal quality will be optimal for both input and output. Resistor values are not critical. Please note though that you have to configure your esphome yaml config accordingly to account for the signal inversion of this design. The other designs use the default settings. YAML config:
 ```
   invert_mon: "false"
   invert_rx: "false"
@@ -178,7 +188,8 @@ YAML config:
   input_mode_rx: INPUT_PULLUP
   input_mode_mon: INPUT_PULLUP
 ```
-<img width="896" height="436" alt="image" src="https://github.com/user-attachments/assets/e4176281-5629-4c23-b9d0-da14a4eb1434" />
+
+<img width="896" height="436" alt="image" src="https://github.com/user-attachments/assets/ede5366c-83bf-4f3c-b61d-a7f08edcd578" />
 
 
 3. Ground isolated version
@@ -187,8 +198,10 @@ YAML config:
 
 Notes: This version is the least recommended as it will load the ECP bus to a certain extent. It also does not provide the best signal output. This is all dependant on the bus it is connected to and the quality of the optocouplers used. Your mileage may vary.<br><br>
 * Optocouplers should have a minimum CTR of 50. Recommendations are the 4N35 or TLP521. You can vary the resistor values for the simple version but keep the ratio similar for the voltage dividers R2/R3 and R4/R5. R1 should not be set below 150 ohm or 100ohm when using an ESP32. Resistor values are chosen to minimize load on ECP bus while still providing full output signals on the optocouplers. <br>
-* My goal was to keep the design as simple as possible without causing any bus load or interference with maximum signal fidelity.  Since the transmit circuit required high side switching I opted to use an optocoupler since I had a few on hand and it simplified the amount of components needed but proved to have it's own issues as far as CTR requirements.  <br>
+* My goal was to keep the design as simple as possible without causing any bus load or interference with maximum signal fidelity.  Since the transmit circuit required high side switching I opted to use an optocoupler since I had a few on hand and it simplified the amount of components needed but proved to have it's own issues as far as CTR requirements.  For those that would prefer not using optocouplers due to availability or other reasons, i've provided a version using transistors for the transmit circuit instead. <br>
 
+The first two are the same, but the alternative versions use transistors instead of optocouplers.
+The third one instead is the ground isolated version, meaning that the ground of the panel (black wire) and the ground of the ESP device are separated. There is no particular advantage of using it.<br> // TO BE CHECKED
 Read the notes on the drawings for more details.
 
 Get the other components: 
@@ -199,6 +212,17 @@ Get the other components:
 - optocouplers / transistors
 - power supply or USB for the ESP device (highly recommended) or a 12V to 5V/3.3V regulator (to take the power from the panel)
 - juction box (optional, to protect the ESP device if installed outside the panel)
+
+**Ready-made boards**
+
+You can send the gerber files of these boards to a PCB manufacturer:
+
+| Board | For |
+|---|---|
+| [ECP interface V2.2](PCB_Files/ecp_interface_bjt/README.md), transistor version | ESP32-C3 Super Mini |
+| [ECP interface Olimex V1.1](PCB_Files/esp_interface_olimex_poe_iso), transistor version | Olimex ESP32-PoE-ISO |
+
+**V2.2 has not been built or tested yet.** We recommend that you wait with ordering it until it has been tested. If you build one anyway, **remove the JP1 shunt before you plug in a USB cable**, and read the [README of the board](PCB_Files/ecp_interface_bjt/README.md) first. It has the connections, the settings and the parts list.
 
 Thanks to <a href="https://community.home-assistant.io/u/howardchen3">`@howardchen3`</a> there is a PCB layout of the ground-isolated version available at <a href="https://oshwlab.com/boobeechen/vistaesphome_copy">oshwlab</a> that could be used to send to a manufacturer. Read more on the site.
 
@@ -225,6 +249,8 @@ Now you have two options:
 2. Install the final project on the device by using the ESPHome addon on HA (might be required to connect the ESP on the PC that is running HA)
 
 Before proceeding with any of the two options, make sure to identify the right board and framework (opt) for your ESP device. Check the ESPHome website for more info.<br>
+E.g. for the ESP8266 Wemos D1 R2 
+
 
 ## Connecting everything 
 
@@ -250,7 +276,7 @@ Note: Even the circuitry can be placed outside if you want. The wires from circu
 
 # Miscellaneous
 ## Example in Home Assistant
-#Note: The config below assumes an ESPHOME device named: "vistaalarm". Change the lines below to suit your own device name.
+
 ![Image of HASS example](readme_material/vista-ha.png)
 
 The returned statuses for Home Assistant are: armed_away, armed_home, armed_night, pending, disarmed,triggered and unavailable.  
@@ -270,10 +296,10 @@ alarm_control_panel:
            action: esphome.vistaalarm_alarm_arm_away
                   
         arm_home:
-           action: esphome.vistaalarm_alarm_arm_home
+          action: esphome.vistaalarm_alarm_arm_home
           
         arm_night:
-           action: esphome.vistaalarm_alarm_arm_night
+          action: esphome.vistaalarm_alarm_arm_night
             data_template:
               code: '{{code}}' #if you didnt set it in the yaml, then send the code here
           
@@ -283,8 +309,52 @@ alarm_control_panel:
               code: '{{code}}'                    
 ```
 
+### Sample sensor configuration for card using mqtt
+```yaml
+# Partition 1 topics
+
+mqtt:
+  sensor:
+    - name: "displayline1"
+      state_topic: "vista/sensor/line1__ln2_1_/state"
+
+    - name: "displayline2"
+      state_topic: "vista/sensor/line2__ln2_1_/state"
+
+    - name: "vistaaway"
+      state_topic: "vista/binary_sensor/away__arma_1_/state"
+
+    - name: "vistastay"
+      state_topic: "vista/binary_sensor/stay__arms_1_/state"
+
+    - name: "vistaready"
+      state_topic: "vista/binary_sensor/ready__rdy_1_/state"
+
+    - name: "vistatrouble"
+      state_topic: vista/binary_sensor/trouble__trbl_1_/state"
+
+    - name: "vistabypass"
+      state_topic: "vista/binary_sensor/bypass__byp_1_/state"
+
+    - name: "vistachime"
+      state_topic: "vista/binary_sensor/chime__chm_1_/state"
+      
+    - name: "vistabeeps"
+      state_topic: "vista/sensor/beeps__bp_1_/state"    
+
+    - name: "vistaac"
+      state_topic: "vista/binary_sensor/ac__ac_/state" 
+
+    - name: "vistabattery"
+      state_topic: "vista/binary_sensor/battery__bat_/state"
+      
+    - name: "Front Door"
+      state_topic: "vista/binary_sensor/front_door__z1_/state"       
+
+```
+
 ##  HA Services
-Note:  The services for the HA API  will show up as esphome.<yourdevicename>.<servicenamefromlistbelow>
+
 - Basic alarm services. These services default to partition 1:
 
 	- "alarm_disarm", Parameter: "code" (access code)
@@ -341,61 +411,15 @@ Command payload to set an alarm state: {"state":"&lt;alarmstate&gt;","partition"
 
 Sensor data will follow the HA MQTT discovery format. See here for details: https://www.home-assistant.io/docs/mqtt/discovery/
 
-If you prefer to use Arduino instead of ESPHome, I've also provided an Arduino example sketch in the mqtt_example folder.  Follow the instructions at the top of the file.
-
-### Sample sensor configuration for card using mqtt.
-Note, in this example the ESPHOME device name is "vistaalarm". Please change the lines below to match your own device name and field id's.
-
-```yaml
-# Partition 1 topics
-
-mqtt:
-  sensor:
-    - name: "displayline1"
-      state_topic: "vistaalarm/sensor/line1__ln1_1/state
-
-    - name: "displayline2"
-      state_topic: "vistaalarm/sensor/line2_ln2_1/state"
-
-    - name: "vistaaway"
-      state_topic: "vistaalarm/binary_sensor/away_partition_1/state"
-
-    - name: "vistastay"
-      state_topic: "vistaalarm/binary_sensor/stay_partition_1/state"
-
-    - name: "vistaready"
-      state_topic: "vistaalarm/binary_sensor/ready_partition_1/state"
-
-    - name: "vistatrouble"
-      state_topic: "vistaalarm/binary_sensor/trouble_partition_1/state"
-
-    - name: "vistabypass"
-      state_topic: "vistaalarm/binary_sensor/bypass_partition_1/state"
-
-    - name: "vistachime"
-      state_topic: "vistaalarm/binary_sensor/chime_partition_1/state"
-      
-    - name: "vistabeeps"
-      state_topic: "vistaalarm/sensor/beeps_partition_1/state"    
-
-    - name: "vistaac"
-      state_topic: "vistaalarm/binary_sensor/ac_status/state" 
-
-    - name: "vistabattery"
-      state_topic: "vistaalarm/binary_sensor/battery_status/state"
-      
-    - name: "Front Door"
-      state_topic: "vistaalarm/binary_sensor/front_door_z1/state"       
-
-```
-
+The old Arduino MQTT example is retired: it was out of date, and ESPHome does the same with the settings above. You can still find the [last version](https://github.com/Dilbert66/esphome-vistaECP/tree/f6153c2e85b8bc61bb71d266b754a61bc0055180/MQTT-Example) in the history, but it is no longer supported.
 
 ##  Setting up the alarm panel keyboard card on HA
 
-I've added a sample lovelace alarm-panel card copied from the repository at https://github.com/GalaxyGateway/HA-Cards. I've customized it to work with this ESP library's services.   I've also added two new text fields that will be used by the card to display the panel prompts the same way a real keypad does. To configure the card, just place the `alarm-keypad-card.js` and `*.mp3` files from the ha_keypad_card folder into the `/config/www` directory of your homeassistant installation and add a new resource in your lovelace configuration pointing to `/local/alarm-keypad-card.js`. <br>
+I've added a sample lovelace alarm-panel card copied from the repository at https://github.com/GalaxyGateway/HA-Cards. I've customized it to work with this ESP library's services.   I've also added two new text fields that will be used by the card to display the panel prompts the same way a real keypad does. To configure the card, just place the `alarm-keypad-card.js` file from the ha_cards folder into the `/config/www` directory of your homeassistant installation and add a new resource in your lovelace configuration pointing to `/local/alarm-keypad-card.js`. <br>
 Add a reference to alarm-keypad-card.js in Lovelace. There’s two way to do that:<br>
-1. Using UI:  go to settings (cog icon bottom left in sidebar menu), click on 'dashboards', click on top right 3 dots option then on Resources,
-  bottom right 'add resource' option, in window, paste the url as '/local/alarm-keypad-card.js?id=1', select javascript module.
+
+1. Using UI: go to settings (cog icon bottom left in sidebar menu), click on 'dashboards', click on top right 3 dots option then on Resources, bottom right 'add resource' option, in window, paste the url as '/local/alarm-keypad-card.js?id=1', select javascript module.
+
 
 3. Using YAML: Add following code to lovelace section
 
@@ -406,6 +430,30 @@ resources:
 ```
 *** NOTE *** :  Every time you update this file, you will need to increase the id=xx number in the url by 1 in order to force the browser to reload it.
 
+### Card options
+
+The card has a visual editor in Home Assistant. These options are not needed, but can be useful:
+
+| Option | Default | Use |
+|---|---|---|
+| `device` | | Name of the ESPHome device, for example `vistaalarm`. The card then finds the action and the sensors itself, so you don't need to set `service`, `disp_line1` and so on. Anything you do set is used instead of what it finds |
+| `partition` | `1` | The partition of the keypad. It is used to find the sensors, and for keys without a partition in their own settings |
+| `sound` | `true` | Set to `false` to silence the beeps, for example on the dashboard of your phone |
+| `sound_volume` | `100` | Volume of the beeps in percent |
+| `sound_path` | | Only needed to use your own sounds: the folder with your `1_beep.mp3`, `2_beeps.mp3` and `3_beeps.mp3`, for example `/local`. Without it, the browser makes the beeps |
+| `vibration_duration` | `5` | Vibration in milliseconds when a key is pressed. `0` turns it off |
+| `scale` | `1` | Size of the card |
+| `button_left` | `false` | Set to `true` to put the function buttons A to D on the left of the number keys instead of the right |
+| `confirm_A` to `confirm_H` | `false` | Ask for confirmation before a button sends its command |
+| `hold_A` to `hold_D` | `true` | The button must be held for 2 seconds to send its command. Set it to `false` for a normal button. It is also off if only `confirm_` is set for the button |
+| `hold_E` to `hold_H` | `false` | The same for the bottom row, for example for a panic button |
+
+With `device`, a status icon gets its sensor from its label: `READY`, `ARMED`, `AWAY`, `STAY`, `TROUBLE`, `BYPASS`, `CHIME` or `AC`. If you use another label, set its sensor yourself, for example `sensor_A`.
+
+A question mark instead of a status icon means that Home Assistant has no data for that sensor, usually because the ESP is offline.
+
+### Card examples
+
 You can then configure the card as shown below. Just substitute your service name to your application and choose one of the two chunks.
 
 The first example is for using the esphome component in a multi partition environment.  The second uses MQTT.  The MQTT example can also support multiple partitions. 
@@ -413,8 +461,12 @@ Simply add "partition":xx in the json payload to select the desired partion wher
 
 ```yaml
 # EX1 - Partition 1 example - HA
+
 type: custom:alarm-keypad-card
 title: Vista_ESPHOME-partition1
+#instead of the display lines, beep, service and sensors below, you can give only the device and the partition:
+#device: vistaalarm
+#partition: 1
 disp_line1: sensor.vistaalarmtest_line1
 disp_line2: sensor.vistaalarmtest_line2
 service_type: esphome
@@ -440,7 +492,7 @@ button_D: BYPASS
 button_F: null
 button_G: ""
 button_E: ""
-button_H: DISARM
+button_H: ""
 status_C_off_icon: mdi:circle-off-outline
 status_C_on_icon: mdi:check-circle
 status_C_color: green
@@ -453,8 +505,7 @@ status_B_off_icon: mdi:shield-off-outline
 status_A_color: red
 status_A_on_icon: mdi:shield-lock
 status_A_off_icon: mdi:shield-off-outline
-
-#all style settings are optional. These are the default colors
+#optional styling and colors. These are the defaults
 style:
   "--lcdbgcolordark": var(--input-fill-color)
   "--lcdtextcolordark": var(--primary-text-color)
@@ -462,39 +513,35 @@ style:
   "--buttontextcolordark": var(--primary-color)
   "--buttonhovercolordark": var(--outline-hover-color)
   "--buttonactivecolordark": var(--secondary-text-color)
-  "--sensorlabelcolordark": var(--accent-color));
   "--buttonfocuscolordark": var(--outline-color)
-  "--sensoroffcolordark": var(--disabled-text-color)
+  "--sensoroffcolordark": "#8a8a8a"
   "--bordercolordark": var(--disabled-color)
 
-  "--sensoroffcolorlight": var(--disabled-text-color)
+  "--sensoroffcolorlight": "#767676"
   "--lcdbgcolorlight": var(--input-fill-color)
   "--lcdtextcolorlight": var(--primary-text-color)
-  "--sensorlabelcolorlight": var(--accent-color));
   "--buttonbgcolorlight": var(--input-fill-color)
   "--buttontextcolorlight": var(--primary-color)
   "--buttonhovercolorlight": var(--outline-hover-color)
   "--buttonactivecolorlight": var(--secondary-text-color)
   "--buttonfocuscolorlight": var(--outline-color)
   "--bordercolorlight": var(--disabled-color)
-
+# S, W, Y and B are commands. The firmware adds the access code where it is needed, so keep the code out
+# of the dashboard. To disarm, type the code and then 1 (OFF).
 cmd_A:
-  keys: "12343"
+  keys: "S"
   partition: 1
 cmd_B:
-  keys: "12342"
+  keys: "W"
   partition: 1
 cmd_C:
-  keys: 1234600
+  keys: "Y"
   partition: 1
 cmd_D:
-  keys: 12346#
+  keys: "B"
   partition: 1
 cmd_E:
   keys: A
-  partition: 1
-cmd_H:
-  keys: 12341
   partition: 1
 cmd_F:
   keys: <
@@ -559,6 +606,14 @@ button_disabled_E: true
 button_disabled_F: true
 button_disabled_G: true
 button_disabled_H: true
+#buttons A to D must be held for 2 seconds, unless you set this to false. For E to H it is off by default
+hold_A: true
+hold_B: true
+hold_C: true
+hold_D: true
+#hold_H: true
+#ask for confirmation with a pop-up instead (confirm_A to confirm_H). If a button has both, only the hold is used
+#confirm_H: true
 beep: sensor.vistaalarmtest_beeps
 view_pad: true
 view_display: true
@@ -567,7 +622,6 @@ view_status_2: true
 view_bottom: false
 button_left: false
 vibration_duration: 5
-
 ```
 
 ```yaml
@@ -596,56 +650,58 @@ sensor_E: sensor.vistabypass
 sensor_D: sensor.vistatrouble
 button_A: STAY
 button_B: AWAY
-button_C: DISARM
+button_C: NIGHT
 button_D: BYPASS
+# The topic is the name of your ESPHome device followed by /alarm/set.
+# Keep the partition number out of quotes, or the default partition is used.
 cmd_A:
-  topic: Vista/Set
-  payload: '{"keys":"12343","partition":"1"}
+  topic: vistaalarm/alarm/set
+  payload: '{"state":"S","partition":1}'
 cmd_B:
-  topic: Vista/Set
-  payload: '{"keys":"12342","partition":"1"}
+  topic: vistaalarm/alarm/set
+  payload: '{"state":"A","partition":1}'
 cmd_C:
-  topic: Vista/Set
-  payload: '{"keys":"12341","partition":"1"}
+  topic: vistaalarm/alarm/set
+  payload: '{"state":"N","partition":1}'
 cmd_D:
-  topic: Vista/Set
-  payload: '{"keys":"12346#","partition":"1"}
+  topic: vistaalarm/alarm/set
+  payload: '{"state":"B","partition":1}'
 key_0:
-  topic: Vista/Set
-  payload: '{"keys":"0","partition":"1"}
+  topic: vistaalarm/alarm/set
+  payload: '{"keys":"0","partition":1}'
 key_1:
-  topic: Vista/Set
-  payload: '{"keys":"1","partition":"1"}
+  topic: vistaalarm/alarm/set
+  payload: '{"keys":"1","partition":1}'
 key_2:
-  topic: Vista/Set
-  payload: '{"keys":"2","partition":"1"}
+  topic: vistaalarm/alarm/set
+  payload: '{"keys":"2","partition":1}'
 key_3:
-  topic: Vista/Set
-  payload: '{"keys":"3","partition":"1"}
+  topic: vistaalarm/alarm/set
+  payload: '{"keys":"3","partition":1}'
 key_4:
-  topic: Vista/Set
-  payload: '{"keys":"4","partition":"1"}
+  topic: vistaalarm/alarm/set
+  payload: '{"keys":"4","partition":1}'
 key_5:
-  topic: Vista/Set
-  payload: '{"keys":"5","partition":"1"}
+  topic: vistaalarm/alarm/set
+  payload: '{"keys":"5","partition":1}'
 key_6:
-  topic: Vista/Set
-  payload: '{"keys":"6","partition":"1"}
+  topic: vistaalarm/alarm/set
+  payload: '{"keys":"6","partition":1}'
 key_7:
-  topic: Vista/Set
-  payload: '{"keys":"7","partition":"1"}
+  topic: vistaalarm/alarm/set
+  payload: '{"keys":"7","partition":1}'
 key_8:
-  topic: Vista/Set
-  payload: '{"keys":"8","partition":"1"}
+  topic: vistaalarm/alarm/set
+  payload: '{"keys":"8","partition":1}'
 key_9:
-  topic: Vista/Set
-  payload: '{"keys":""9,"partition":"1"}
+  topic: vistaalarm/alarm/set
+  payload: '{"keys":"9","partition":1}'
 key_star:
-  topic: Vista/Set
-  payload: '{"keys":"*","partition":"1"}
+  topic: vistaalarm/alarm/set
+  payload: '{"keys":"*","partition":1}'
 key_pound:
-  topic: Vista/Set
-  payload: '{"keys":"#","partition":"1"}
+  topic: vistaalarm/alarm/set
+  payload: '{"keys":"#","partition":1}'
 text_1: 'OFF'
 text_2: AWAY
 text_3: STAY
@@ -665,10 +721,9 @@ view_status_2: true
 view_bottom: false
 button_left: false
 beep: sensor.vistabeeps
-vibration_duration: 5
 ```
+![image](https://github.com/user-attachments/assets/7bd575bf-d5ab-4cb3-ae5b-ac15ffb9f7de)
 
-![image](https://github.com/user-attachments/assets/61f84be7-1553-4467-bab0-cf7ce6815de3)
 
 
 
@@ -730,6 +785,18 @@ In general, the RF message will contain the serial number and a status byte (wit
 
 See [How to](#report-issue) section.
 
+
+9. What are the possible states of the text_sensors?
+
+O, C, A, T, B:
+```
+O = Open / Fault
+C = Closed
+A = Alarm
+T = Trouble
+B = Bypass
+```
+
 ## Supported Models
 
 As of today:
@@ -737,8 +804,8 @@ As of today:
 |  **Model** |  **Source Code**  |
 |:----------:|:-----------------:|
 | Vista 20P  | vistaEcpInterface |
-| Vista 20SE | vista20SE         |
-| Vista 25IT | vista20SE         |
+| Vista 20SE | now has its own project: [esphome-vista20SE](https://github.com/Dilbert66/esphome-vista20SE) |
+| Vista 25IT | now has its own project: [esphome-vista20SE](https://github.com/Dilbert66/esphome-vista20SE) |
 | Vista120 | vistaEcpInterface - // TO BE CHECKED |
 | Vista128bpt/250bpt | vistaEcpInterface - // TO BE CHECKED |
 | | |
@@ -778,3 +845,4 @@ This project is licensed under the `Lesser General Public License` version `2.1`
 - @rcmurphy (Contributor)
 - @jdev-homeauto (Contributor)
 - @lorenzodeveloper (Contributor)
+

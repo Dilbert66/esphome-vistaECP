@@ -39,7 +39,7 @@ vista_alarm_panel:
   #As a final option, you can assign it to the same address as your existing AUI display address of 1
   #Note: Older vista20 panels only have addresses 1 and 2 while newer will have 1,2,5 and 6. For Vista128,Vista250 commercial panels, ensure the address used is setup as an AUI keypad in program #93, device programming
   
-  auiaddr: "2" #use auiaddr: 5 or 6 if you already have address 2 assigned to Total Connect or another keypad
+  auiaddr: "0" #use auiaddr: 5 or 6 if you already have address 2 assigned to Total Connect or another keypad. Defaults to 0 - disabled
 
   ##esp32
   rxpin: "22" #GPIO pin to use for data receive (yellow line) 
@@ -58,6 +58,11 @@ vista_alarm_panel:
   #rxpin: "5" #GPIO pin to use for data receive (yellow line) 
   #txpin: "4" #GPIO pin to use for data transmit (green line)
   #monitorpin: "14" #GPIO pin to use for monitoring module traffic such as RF or Expanders . Set to -1 to disable
+
+  ##rp2040
+  #rxpin: "21" #GPIO pin to use for data receive (yellow line) 
+  #txpin: "20" #GPIO pin to use for data transmit (green line)
+  #monitorpin: "18" #GPIO pin to use for monitoring module traffic such as RF or Expanders . Set to -1 to disable
   
   #note for the vista128 and vista250, the expanderaddr and relayaddr addresses must be 0
   # module addresses:
@@ -100,47 +105,20 @@ esp32:
   #framework:
     #version: recommended
 
+#rp2040:
+  #board: rpipicow
+  #framework:
+    #platform_version: https://github.com/maxgerhardt/platform-raspberrypi.git
+
 #location of alarm panel code.  You can use the github release version  or 
 #copy the code to directory "my_components" in your main esphome directory
 # see here for more info: https://esphome.io/components/external_components    
 external_components:
-  - source: github://Dilbert66/esphome-components@dev #uncomment to use github repository
+  - source: github://Dilbert66/esphome-components@main #uncomment to use github repository. Main branch selected
   #- source:  my_components #uncomment to use local directory  
-    components: [vista_alarm_panel,web_keypad] 
+    components: [vista_alarm_panel,mg_lib] 
     refresh: 10min
     
-## web keypad component
-## each included files will be downloaded automatically and compiled within the flash.  
-## there will be no need for internet access when running. 
-#For www.js build details and source: https://github.com/Dilbert66/esphome-webserver-custom/tree/main
-#Component source: https://github.com/Dilbert66/esphome-components/tree/main/components/web_keypad
-### Note: this is an ESP32 only component. The esp8266 does not support the resources needed.
-
-web_keypad:
-  port: 80 
-  partitions: 1  # a keypad will be shown for each partition
-  log: false
-  auth:          #this section is optional. Enable if you need authentication/encryption
-    username: admin
-    password: !secret web_password  #at least 8 characters, a generated one is best
-    encryption: true  #set true to use AES256HMAC encryption/auth for sent keys and returned LCD messages
-                      #set to false to use Digest authentication - no encryption
-  config_url: https://dilbert66.github.io/config_files/config_vista.yml
-  js_url: https://dilbert66.github.io/js_files/www.js
-  ## If you prefer to use locally hosted compile time files comment two lines above and uncomment below  
-  #config_local: ./config_vista.yml     
-  #js_local: ./www.js    
-   ## custom function call to send keypresses if other than dsc/vista components are used. Parmeters are a string keys and int partition
-  #service_lambda: |- 
-      #$panelId->alarm_keypress_partition(keys,partition);    
-    
-#you can remove/disable this section if you don't want your panel time updated automatically. 
-#interval:
-  #- interval: 7200s
-   # then:
-    #  - lambda: |-
-     #     $panelId->set_panel_time();     
-  
 esphome:
   name: $name
   friendly_name: $friendlyName
@@ -166,7 +144,7 @@ logger:
 
 api:
    encryption:
-     key: !secret encryption_key   
+     key: !secret encryption_key  
    custom_services: true 
  
 #to use mqtt disable the api: section above. This enables you to use esphome with 
@@ -313,6 +291,7 @@ binary_sensor:
 # armed away status
 # armed away id code = arma_ + partition number 
   - platform: vista_alarm_panel
+    id: arma_1
     name: "Away partition 1"
 
 #Partition 2 example
@@ -328,7 +307,7 @@ binary_sensor:
 
 #Partition 2 example
   - platform: vista_alarm_panel
-    id: arma_1  
+    id: arm_2  
     name: "Armed partition 2" 
   
 # armed stay status
@@ -361,8 +340,8 @@ binary_sensor:
 
 #Partition 2 example
   - platform: vista_alarm_panel
-    id: armi_2
-    name: "Instant partition 2"   
+    id: armn_2
+    name: "Night partition 2"   
  
 # ac status
 # ac id code = (ac)     
@@ -438,6 +417,11 @@ text_sensor:
     id: ss_1  
     name: "System Status partition 1"
     icon: "mdi:shield"
+# sample filter to change "not_ready" status to "disarmed" for use in HA Alarm Panel
+#    filters:
+#      - lambda: |-
+#          if (x == "not_ready") x="disarmed";
+#          return x;
 
 #Partition 2 example
   - platform: vista_alarm_panel

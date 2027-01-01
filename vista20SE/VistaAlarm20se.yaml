@@ -1,3 +1,7 @@
+# OLD VERSION. The Vista 20SE and 25IT now have their own project, with a new example:
+#   https://github.com/Dilbert66/esphome-vista20SE
+# To move an existing configuration, see "Coming from the old version" in its README.
+#
 #for documentation see project at https://github.com/Dilbert66/esphome-VistaECP
 substitutions:
   systemName: "vistaalarm20se"
